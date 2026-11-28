@@ -1,0 +1,7 @@
+<IfModule mod_rewrite.c>
+   RewriteEngine On
+   RewriteRule ^(photos) - [L]
+   RewriteCond %{REQUEST_FILENAME}  -f [OR]
+   RewriteCond %{REQUEST_FILENAME} !-f
+   RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>

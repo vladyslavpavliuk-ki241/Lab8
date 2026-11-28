@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <title>Довідник операторів C++ (MVC SPA)</title>
+    <meta charset="utf-8"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">Інформаційний довідник «Базові оператори та конструкції мови програмування C++»</h1>
+
+        <ul class="nav nav-tabs mb-3" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="categories-tab" data-bs-toggle="tab" data-bs-target="#categories" type="button" role="tab">Категорії</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="parameters-tab" data-bs-toggle="tab" data-bs-target="#parameters" type="button" role="tab">Характеристики</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="operators-tab" data-bs-toggle="tab" data-bs-target="#operators" type="button" role="tab">Оператори C++</button>
+            </li>
+            <li class="nav-item ms-auto" role="presentation">
+                <button class="nav-link text-danger" id="logoutBtn" type="button">Вийти</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="mainTabsContent">
+            <!-- Категорії -->
+            <div class="tab-pane fade show active" id="categories" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h3>Список категорій</h3>
+                        <table class="table table-striped" id="categoryTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Назва</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-4">
+                        <h3>Додати/змінити категорію</h3>
+                        <form id="categoryForm">
+                            <input class="form-control mb-2" type="text" name="name" placeholder="Назва категорії" required/>
+                            <input type="hidden" name="id" value="">
+                            <button class="btn btn-success" type="submit">Зберегти</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Характеристики -->
+            <div class="tab-pane fade" id="parameters" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h3>Список характеристик</h3>
+                        <table class="table table-striped" id="parameterTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Назва</th>
+                                    <th>Одиниці виміру</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-4">
+                        <h3>Додати/змінити характеристику</h3>
+                        <form id="parameterForm">
+                            <input class="form-control mb-2" type="text" name="name" placeholder="Назва характеристики" required/>
+                            <input class="form-control mb-2" type="text" name="units" placeholder="Одиниці виміру" required/>
+                            <input type="hidden" name="id" value="">
+                            <button class="btn btn-success" type="submit">Зберегти</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Оператори C++ -->
+            <div class="tab-pane fade" id="operators" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h3>Список операторів та конструкцій C++</h3>
+                        <input type="text" class="form-control mb-3" id="searchInput" placeholder="Пошук операторів за назвою або описом..."/>
+                        <table class="table table-striped" id="operatorTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Оператор</th>
+                                    <th>Опис</th>
+                                    <th>Стандарт</th>
+                                    <th>Категорія</th>
+                                    <th>Характеристики</th>
+                                    <th>Ілюстрація</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6 mt-3 mb-5">
+                        <h3>Додати/змінити оператор</h3>
+                        <form id="operatorForm" enctype="multipart/form-data">
+                            <input type="text" class="form-control mb-2" name="name" placeholder="Назва оператора (напр., for, if, switch)" required/>
+                            <input type="text" class="form-control mb-2" name="description" placeholder="Короткий опис" required/>
+                            <input type="number" class="form-control mb-2" name="cppVersion" placeholder="Стандарт C++ (напр., 11, 14, 20)" required/>
+                            <select name="categoryId" class="form-control mb-2" required></select>
+                            <div id="parametersInputContainer" class="mb-2"></div>
+                            <label class="form-label">Схема або скриншот коду:</label>
+                            <input type="file" class="form-control mb-3" name="photo" accept="image/*"/>
+                            <input type="hidden" name="id" value="">
+                            <button class="btn btn-success" type="submit">Зберегти</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./assets/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
